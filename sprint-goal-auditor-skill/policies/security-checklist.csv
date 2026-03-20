@@ -1,0 +1,13 @@
+Rule ID,Category,Requirement,Severity,Spring Boot Check,Example Violation
+SEC-001,Authentication,All REST endpoints must be secured with Spring Security,CRITICAL,"@PreAuthorize or SecurityFilterChain config",Public endpoint without auth
+SEC-002,Authentication,JWT tokens must be validated on every request,CRITICAL,"JwtAuthenticationFilter in security chain",Missing JWT filter
+SEC-003,Authorization,Role-based access control on sensitive endpoints,HIGH,"@PreAuthorize('hasRole(''ADMIN'')')",Missing role check on /admin/*
+SEC-004,Secrets,No hardcoded passwords or API keys in source code,CRITICAL,"Use @Value with vault or env vars",String password = "abc123"
+SEC-005,Secrets,Database credentials from config server or vault only,CRITICAL,"spring.datasource.password from vault",Plaintext in application.yml
+SEC-006,Encryption,Use SHA-256 or higher for hashing,HIGH,"BankSecureCryptoProvider.hash()",Using MD5 or SHA-1
+SEC-007,Encryption,AES-256 for data encryption at rest,HIGH,"BankSecureCryptoProvider.encrypt()",Using AES-128 or DES
+SEC-008,Input,All user inputs must be validated and sanitized,HIGH,"@Valid + Bean Validation annotations",No @Valid on @RequestBody
+SEC-009,Input,SQL injection prevention via parameterized queries,CRITICAL,"Use JPA/Hibernate or @Param in @Query",String concatenation in SQL
+SEC-010,Logging,Never log PII at INFO level or above,HIGH,"Use log.debug() for sensitive data",log.info(customer.getSSN())
+SEC-011,CORS,CORS must be restricted to known origins,MEDIUM,"CorsConfigurationSource with explicit origins","allowedOrigins(""*"")"
+SEC-012,Headers,Security headers must be set on all responses,MEDIUM,"Spring Security defaults + HSTS",Missing X-Content-Type-Options
